@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For My Beautiful Mew ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+body{background:linear-gradient(135deg,#fff0f5,#ffe4ec,#fff7fa);color:#3b2030;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;min-height:100vh;padding:18px 16px 28px}
+.card{background:rgba(255,255,255,.95);border-radius:28px;padding:22px;box-shadow:0 12px 40px rgba(100,30,60,.14);min-height:calc(100vh - 46px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{font-size:29px;margin:0 0 12px;color:#b21f54}
+h2{font-size:25px;margin:0 0 12px;color:#b21f54}
+p{font-size:17px;line-height:1.55;margin:9px 0}
+.photo{width:100%;max-height:390px;object-fit:cover;object-position:center 28%;border-radius:22px;margin:0 auto 18px;display:block}
+.heart{font-size:45px;margin-bottom:8px}
+button{border:0;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 7px 18px rgba(120,30,70,.16);margin:7px;transition:transform .18s ease}
+.primary{background:#e83f77;color:white}
+.secondary{background:#ffd8e5;color:#9d2450}
+.ghost{background:#f3edf0;color:#75495b}
+.buttons{position:relative;min-height:76px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.runaway{position:relative}
+input,textarea,select{width:100%;border:2px solid #f0c3d1;border-radius:16px;padding:13px 14px;font-size:16px;background:#fff;outline:none;margin:7px 0}
+textarea{min-height:120px;resize:vertical}
+label{display:block;text-align:left;font-weight:700;margin-top:8px;color:#74334e}
+.option-box{background:#fff1f6;border-radius:18px;padding:12px;margin:9px 0;text-align:left}
+.option-box label{font-weight:600;display:flex;align-items:center;gap:10px;margin:0;padding:8px;cursor:pointer}
+.option-box input{width:auto;margin:0}
+.footer{font-size:13px;color:#9b7382;margin-top:14px}
+.hidden{display:none!important}
+#status{min-height:22px;color:#b21f54;font-weight:700;margin-top:8px}
+.summary{background:#fff1f6;border-radius:18px;padding:14px;margin:10px 0;text-align:left;line-height:1.7}
+.note{font-size:14px;color:#765564}
+
+.music-btn{
+  position:fixed;top:14px;right:14px;z-index:20;
+  border:0;border-radius:999px;padding:10px 14px;
+  background:#e83f77;color:white;font-weight:700;
+  box-shadow:0 6px 18px rgba(120,30,70,.18);cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="app"><div class="card">
+
+<section id="p1">
+<img class="photo" src="her-photo.jpg" alt="My beautiful lady">
+<div class="heart">❤️</div>
+<h1>Hey, Beautiful Lady</h1>
+<p>Whom do you choose for a date when I make you angry or hurt?</p>
+<div class="buttons">
+<button class="primary" onclick="showPage(2)">Your Babe ❤️</button>
+<button id="junk" class="secondary runaway">Jungkook 😎</button>
+</div>
+<div class="footer">Choose wisely, madam 👀😂</div>
+</section>
+
+<section id="p2" class="hidden">
+<div class="heart">😂❤️</div>
+<h2>Good choice, Madam Coco</h2>
+<p>I am sorry for the last 2 days' jhogra. 🥺</p>
+<p>You had only one option anyway... 😂❤️</p>
+<button class="primary" onclick="showPage(3)">Continue 💕</button>
+</section>
+
+<section id="p3" class="hidden">
+<div class="heart">🥺❤️</div>
+<h2>Hey Mew...</h2>
+<p>
+I want to say sorry for arguing with you when you were pressuring me to give my exam.
+It really helped me a lot. ❤️
+</p>
+<p>
+I am really sorry for arguing with you, and thank you for putting that pressure on me.
+You were doing it because you wanted the best for me. 🥺
+</p>
+<p><b>So, for all this jhogra, I am ready to take my punishment. 😌</b></p>
+
+<div class="buttons punishment-buttons" style="min-height:150px;overflow:visible">
+<button id="punA" class="secondary runaway">🅰️ Kan dhore uthbos 😭</button>
+<button id="punB" class="secondary runaway">🅱️ 2 ta hami 😘</button>
+</div>
+<div class="option-box">
+<label><input type="radio" name="punishment" value="C" checked>
+🅲️ Hugged and kiss and doing infinite love to wife — <b>5x + 7 times</b> ❤️😂</label>
+</div>
+
+<button class="primary" onclick="showPage(4)">Accept my punishment ❤️</button>
+</section>
+
+<section id="p4" class="hidden">
+<div class="heart">😌❤️</div>
+<h2>I knew you will choose option C...</h2>
+<p><b>The biggest hami! Lova Mew! 😂❤️</b></p>
+<p>So babe... <b>will you go for a date with me?</b> 🌹</p>
+<div class="buttons">
+<button class="primary" onclick="showPage(5)">YES ❤️</button>
+<button id="no" class="secondary runaway">NO 🙈</button>
+</div>
+</section>
+
+<section id="p5" class="hidden">
+<div class="heart">🌹</div>
+<h2>Okay, Madam — Plan Our Date 💕</h2>
+<p>Choose the date, time and place.</p>
+<label for="date">📅 Date</label>
+<input id="date" type="date">
+<label for="time">⏰ Time</label>
+<input id="time" type="time">
+<label for="place">📍 Place</label>
+<input id="place" type="text" placeholder="Where should we go?">
+<button class="primary" onclick="goToFood()">Next 💌</button>
+</section>
+
+<section id="p6" class="hidden">
+<div class="heart">🍽️🌹</div>
+<h2>Now choose the little details ❤️</h2>
+<label for="meal">🍽️ Your favourite meal for our date</label>
+<input id="meal" type="text" placeholder="What do you want to eat?">
+
+<label>🌹 Which flower should I bring?</label>
+<div class="option-box">
+<label><input type="radio" name="flower" value="Red Rose ❤️" checked> Red Rose ❤️</label>
+<label><input type="radio" name="flower" value="Pink Rose 🌸"> Pink Rose 🌸</label>
+<label><input type="radio" name="flower" value="White Rose 🤍"> White Rose 🤍</label>
+</div>
+
+<button class="primary" onclick="goToChocolate()">Next 🍫</button>
+</section>
+
+<section id="p7" class="hidden">
+<div class="heart">🍫❤️</div>
+<h2>Choose your chocolate, Madam 😋</h2>
+<p>Pick one for our date:</p>
+<div class="option-box">
+<label><input type="radio" name="chocolate" value="Dairy Milk 🍫" checked> Dairy Milk 🍫</label>
+<label><input type="radio" name="chocolate" value="KitKat 🍫"> KitKat 🍫</label>
+<label><input type="radio" name="chocolate" value="Ferrero Rocher 🍫"> Ferrero Rocher 🍫</label>
+</div>
+<button class="primary" onclick="goToShirt()">Next 👕</button>
+</section>
+
+<section id="p8" class="hidden">
+<div class="heart">👕❤️</div>
+<h2>Important question for Madam 😌</h2>
+<p><b>Which shirt should I wear for our date?</b> 👀</p>
+<input id="shirt" type="text" placeholder="Tell me which shirt I should wear...">
+
+<label for="message">💌 And write a little message for me</label>
+<textarea id="message" placeholder="Anything you want to tell your Babe... ❤️"></textarea>
+
+<div id="status"></div>
+<button class="primary" onclick="sendWhatsApp()">Send ❤️</button>
+</section>
+
+<section id="p9" class="hidden">
+<div class="heart">💖🥰</div>
+<h2>Thank you, beautiful ❤️</h2>
+<div class="summary" id="summary"></div>
+<p>Your WhatsApp message is ready. Just press <b>Send</b>. 💌</p>
+<button class="primary" onclick="openWhatsAppAgain()">Open WhatsApp 💚</button>
+</section>
+
+</div></div>
+
+<script>
+
+const loveSong = document.getElementById("loveSong");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", async function(){
+  try {
+    if (loveSong.paused) {
+      await loveSong.play();
+      musicBtn.textContent = "⏸️ Pause Song";
+    } else {
+      loveSong.pause();
+      musicBtn.textContent = "🎵 Play Song ❤️";
+    }
+  } catch(e) {
+    musicBtn.textContent = "🎵 Tap to Play";
+    alert("Tap the Play Song button once more to start the music ❤️");
+  }
+});
+loveSong.addEventListener("ended", ()=> musicBtn.textContent="🎵 Play Song ❤️");
+
+const WHATSAPP_NUMBER="919907477741";
+let whatsappURL="";
+
+function showPage(n){
+  for(let i=1;i<=9;i++) document.getElementById("p"+i).classList.toggle("hidden",i!==n);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function makeRunAway(el){
+  let moves=0;
+  function escape(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    const x=Math.round(Math.random()*280-140);
+    const y=Math.round(Math.random()*150-75);
+    el.style.transform=`translate(${x}px,${y}px)`;
+    moves++;
+  }
+  el.addEventListener("mouseenter",escape);
+  el.addEventListener("touchstart",escape,{passive:false});
+  el.addEventListener("click",escape);
+}
+makeRunAway(document.getElementById("junk"));
+makeRunAway(document.getElementById("punA"));
+makeRunAway(document.getElementById("punB"));
+makeRunAway(document.getElementById("no"));
+
+function goToFood(){
+  if(!document.getElementById("date").value || !document.getElementById("time").value || !document.getElementById("place").value.trim()){
+    alert("Madam, please choose the date, time and place ❤️");
+    return;
+  }
+  showPage(6);
+}
+function goToChocolate(){
+  if(!document.getElementById("meal").value.trim()){
+    alert("First tell me your favourite meal, Madam 😋❤️");
+    return;
+  }
+  showPage(7);
+}
+function goToShirt(){showPage(8)}
+
+function selected(name){
+  return document.querySelector('input[name="'+name+'"]:checked')?.value || "";
+}
+function escapeHTML(s){
+  return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+
+function sendWhatsApp(){
+  const date=document.getElementById("date").value;
+  const time=document.getElementById("time").value;
+  const place=document.getElementById("place").value.trim();
+  const meal=document.getElementById("meal").value.trim();
+  const flower=selected("flower");
+  const chocolate=selected("chocolate");
+  const shirt=document.getElementById("shirt").value.trim();
+  const message=document.getElementById("message").value.trim();
+  const status=document.getElementById("status");
+
+  if(!shirt || !message){
+    status.textContent="Madam, choose my shirt AND leave me a little message 🥺❤️";
+    return;
+  }
+
+  const text=
+`❤️ DATE PLAN FROM MY BEAUTIFUL MEW ❤️
+
+📅 Date: ${date}
+⏰ Time: ${time}
+📍 Place: ${place}
+
+🍽️ Favourite meal: ${meal}
+🌹 Flower: ${flower}
+🍫 Chocolate: ${chocolate}
+👕 Shirt I should wear: ${shirt}
+
+💌 Message from my wife:
+${message}
+
+❤️ Punishment accepted: Hugged and kiss and doing infinite love to wife — 5x + 7 times. 😂❤️`;
+
+  whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);
+
+  document.getElementById("summary").innerHTML=
+    "📅 <b>"+escapeHTML(date)+"</b><br>"+
+    "⏰ <b>"+escapeHTML(time)+"</b><br>"+
+    "📍 <b>"+escapeHTML(place)+"</b><br>"+
+    "🍽️ <b>"+escapeHTML(meal)+"</b><br>"+
+    "🌹 <b>"+escapeHTML(flower)+"</b><br>"+
+    "🍫 <b>"+escapeHTML(chocolate)+"</b><br>"+
+    "👕 <b>"+escapeHTML(shirt)+"</b><br>"+
+    "💌 <b>"+escapeHTML(message)+"</b>";
+
+  showPage(9);
+  setTimeout(()=>{window.location.href=whatsappURL;},500);
+}
+
+function openWhatsAppAgain(){
+  if(whatsappURL) window.location.href=whatsappURL;
+}
+
+const bgMusic=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+function toggleMusic(){
+  if(bgMusic.paused){
+    bgMusic.play().then(()=>{
+      musicBtn.textContent="⏸️ Pause our song";
+    }).catch(()=>{
+      musicBtn.textContent="🎵 Tap again to play ❤️";
+    });
+  }else{
+    bgMusic.pause();
+    musicBtn.textContent="🎵 Play our song ❤️";
+  }
+}
+</script>
+</body>
+</html>
