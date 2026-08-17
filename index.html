@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For My Beautiful Lady ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+body{
+  background:linear-gradient(135deg,#fff0f5,#ffe4ec,#fff7fa);
+  color:#3b2030;display:flex;justify-content:center;
+}
+.app{width:100%;max-width:520px;min-height:100vh;padding:18px 16px 28px}
+.card{
+  background:rgba(255,255,255,.94);border-radius:28px;padding:22px;
+  box-shadow:0 12px 40px rgba(100,30,60,.14);text-align:center;
+  min-height:calc(100vh - 46px);display:flex;flex-direction:column;justify-content:center;
+}
+h1{font-size:29px;margin:0 0 12px;color:#b21f54}
+h2{font-size:25px;margin:0 0 12px;color:#b21f54}
+p{font-size:17px;line-height:1.55;margin:9px 0}
+.small{font-size:14px;color:#765564}
+.photo{
+  width:100%;max-height:390px;object-fit:cover;object-position:center 28%;
+  border-radius:22px;margin:0 auto 18px;display:block;
+}
+button{
+  border:0;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:700;
+  cursor:pointer;box-shadow:0 7px 18px rgba(120,30,70,.16);margin:7px;
+  transition:transform .18s ease;
+}
+.primary{background:#e83f77;color:white}
+.secondary{background:#ffd8e5;color:#9d2450}
+.ghost{background:#f3edf0;color:#75495b}
+.buttons{position:relative;min-height:70px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.runaway{position:relative}
+input,textarea{
+  width:100%;border:2px solid #f0c3d1;border-radius:16px;padding:13px 14px;
+  font-size:16px;background:#fff;outline:none;margin:7px 0;
+}
+textarea{min-height:130px;resize:vertical}
+label{display:block;text-align:left;font-weight:700;margin-top:8px;color:#74334e}
+.summary{background:#fff1f6;border-radius:18px;padding:14px;margin:10px 0}
+.heart{font-size:45px;margin-bottom:8px}
+.footer{font-size:13px;color:#9b7382;margin-top:14px}
+.hidden{display:none!important}
+#status{min-height:22px;color:#b21f54;font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="card">
+
+    <section id="p1">
+      <img class="photo" src="her-photo.jpg" alt="My beautiful lady">
+      <div class="heart">❤️</div>
+      <h1>Hey, Beautiful Lady</h1>
+      <p>Whom do you choose for a date when I make you angry or hurt?</p>
+      <div class="buttons">
+        <button class="primary" onclick="showPage(2)">Your Babe ❤️</button>
+        <button id="junk" class="secondary runaway">Jungkook 😎</button>
+      </div>
+      <div class="footer">Choose wisely, madam 👀😂</div>
+    </section>
+
+    <section id="p2" class="hidden">
+      <div class="heart">😂❤️</div>
+      <h2>Good choice, Madam Coco</h2>
+      <p>I am sorry for the last 2 days' jhogra. 🥺</p>
+      <p>You had only one option anyway... 😂❤️</p>
+      <button class="primary" onclick="showPage(3)">Continue 💕</button>
+    </section>
+
+    <section id="p3" class="hidden">
+      <div class="heart">🥰</div>
+      <h2>I follow only my wife ❤️</h2>
+      <p>So, Madam...</p>
+      <p><b>Will you go on a date with me?</b> 🌹</p>
+      <div class="buttons">
+        <button class="primary" onclick="showPage(4)">YES ❤️</button>
+        <button id="no" class="secondary runaway">NO 🙈</button>
+      </div>
+    </section>
+
+    <section id="p4" class="hidden">
+      <div class="heart">🌹</div>
+      <h2>Our Date 💕</h2>
+      <p>Okay, then you choose the details, Madam.</p>
+      <label for="date">📅 Date</label>
+      <input id="date" type="date">
+      <label for="time">⏰ Time</label>
+      <input id="time" type="time">
+      <label for="place">📍 Place</label>
+      <input id="place" type="text" placeholder="Where should we go?">
+      <button class="primary" onclick="goToMessage()">Next 💌</button>
+    </section>
+
+    <section id="p5" class="hidden">
+      <div class="heart">💌</div>
+      <h2>One last thing...</h2>
+      <p>Write something for your Babe. ❤️</p>
+      <textarea id="message" placeholder="Write your message here..."></textarea>
+      <div id="status"></div>
+      <button class="primary" onclick="sendWhatsApp()">Send to My Babe ❤️</button>
+      <button class="ghost" onclick="showPage(4)">← Go back</button>
+    </section>
+
+    <section id="p6" class="hidden">
+      <div class="heart">💖</div>
+      <h2>Thank you, beautiful ❤️</h2>
+      <div class="summary" id="summary"></div>
+      <p>Your WhatsApp message is ready. Just press <b>Send</b>. 🥰</p>
+      <button class="primary" onclick="openWhatsAppAgain()">Open WhatsApp 💌</button>
+    </section>
+
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "919907477741";
+let whatsappURL = "";
+
+function showPage(n){
+  for(let i=1;i<=6;i++){
+    document.getElementById("p"+i).classList.toggle("hidden", i!==n);
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function makeRunAway(el){
+  let moves=0;
+  function escape(){
+    if(moves < 12){
+      const x = Math.round((Math.random()*260)-130);
+      const y = Math.round((Math.random()*140)-70);
+      el.style.transform = `translate(${x}px,${y}px)`;
+      moves++;
+    }else{
+      el.style.transform = `translate(${Math.random()*220-110}px,${Math.random()*100-50}px)`;
+    }
+  }
+  el.addEventListener("mouseenter", escape);
+  el.addEventListener("touchstart", function(e){ e.preventDefault(); escape(); }, {passive:false});
+  el.addEventListener("click", function(e){ e.preventDefault(); escape(); });
+}
+makeRunAway(document.getElementById("junk"));
+makeRunAway(document.getElementById("no"));
+
+function goToMessage(){
+  const date=document.getElementById("date").value;
+  const time=document.getElementById("time").value;
+  const place=document.getElementById("place").value.trim();
+  if(!date || !time || !place){
+    alert("Madam, please choose the date, time and place ❤️");
+    return;
+  }
+  showPage(5);
+}
+
+function sendWhatsApp(){
+  const date=document.getElementById("date").value;
+  const time=document.getElementById("time").value;
+  const place=document.getElementById("place").value.trim();
+  const message=document.getElementById("message").value.trim();
+  const status=document.getElementById("status");
+
+  if(!message){
+    status.textContent="Write something for me first 🥺❤️";
+    return;
+  }
+
+  const text =
+`❤️ DATE PLAN FROM MY BEAUTIFUL LADY ❤️
+
+📅 Date: ${date}
+⏰ Time: ${time}
+📍 Place: ${place}
+
+💌 Her message:
+${message}`;
+
+  whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+
+  document.getElementById("summary").innerHTML =
+    "📅 <b>"+escapeHTML(date)+"</b><br>" +
+    "⏰ <b>"+escapeHTML(time)+"</b><br>" +
+    "📍 <b>"+escapeHTML(place)+"</b>";
+
+  showPage(6);
+  setTimeout(()=>{ window.location.href = whatsappURL; }, 450);
+}
+
+function openWhatsAppAgain(){
+  if(whatsappURL) window.location.href = whatsappURL;
+}
+
+function escapeHTML(s){
+  return s.replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[c]));
+}
+</script>
+</body>
+</html>
